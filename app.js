@@ -1,10 +1,11 @@
 (() => {
   "use strict";
 
-  // Rellena estos dos campos para activar todos los CTA. whatsapp: prefijo de país, sin "+".
+  // CTA principal: enlace de pago de Stripe. whatsapp: prefijo de país, sin "+".
+  const PAYMENT_URL = "https://buy.stripe.com/28E7sE4yc5nQgqBfX96Vq04";
   const CONTACT = {
     whatsapp: "",
-    email: "a.ortega@edibschool.com",
+    email: "albert@smartsystemsagency.com",
   };
 
   const WHATSAPP_MESSAGE = "Hola, quiero el Pack Navidad de Trineo Ads para mi negocio";
@@ -32,15 +33,15 @@
   function setupContact() {
     const whatsappUrl = buildWhatsAppUrl(CONTACT.whatsapp);
     const emailUrl = buildEmailUrl(CONTACT.email);
-    const primaryUrl = whatsappUrl || emailUrl;
-    const primaryKind = whatsappUrl ? "whatsapp" : emailUrl ? "email" : "";
+    const primaryUrl = PAYMENT_URL || whatsappUrl || emailUrl;
+    const primaryKind = PAYMENT_URL ? "payment" : whatsappUrl ? "whatsapp" : emailUrl ? "email" : "";
     const ctaLinks = $$("[data-cta]");
     const fallbackPanel = $("#contacto");
 
     ctaLinks.forEach((link) => {
       if (primaryUrl) {
         link.href = primaryUrl;
-        if (primaryKind === "whatsapp") {
+        if (primaryKind === "whatsapp" || primaryKind === "payment") {
           link.target = "_blank";
           link.rel = "noopener noreferrer";
         } else {
