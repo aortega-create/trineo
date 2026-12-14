@@ -1,88 +1,69 @@
 (() => {
   "use strict";
 
-  // CTA principal: enlace de pago de Stripe. whatsapp: prefijo de país, sin "+".
-  const PAYMENT_URL = "https://buy.stripe.com/28E7sE4yc5nQgqBfX96Vq04";
-  const CONTACT = {
-    whatsapp: "",
-    email: "albert@smartsystemsagency.com",
+  // Enlaces de pago de Stripe. También están escritos en el HTML para que funcionen sin JavaScript.
+  const PAYMENT = {
+    express: "https://buy.stripe.com/7sY7sEfcQ03wdepfX96Vq06", // Anuncio Express, 149 €
+    pack: "https://buy.stripe.com/28E7sE4yc5nQgqBfX96Vq04", // Reserva del Pack Navidad, 250 €
   };
 
-  const WHATSAPP_MESSAGE = "Hola, quiero el Pack Navidad de Trineo Ads para mi negocio";
-  const EMAIL_SUBJECT = "Pack Navidad de Trineo Ads";
+  // Buzón que recibe las peticiones de guion gratis y las dudas.
+  const CONTACT_EMAIL = "albert@smartsystemsagency.com";
+  const SCRIPT_SUBJECT = "Quiero el guion de mi anuncio";
+  const SCRIPT_BODY = "Negocio: \nWeb o Instagram: \nQué quiero vender estas fiestas: \n";
+
+  // Fechas reales de entrega: 72 h desde el pedido. Cada tramo vale hasta "until" (hora peninsular).
+  const DEADLINES = [
+    { until: "2026-12-20T23:59:59+01:00", event: "Nochebuena", orderBy: "el domingo 20", ready: "el miércoles 23", next: "Después seguimos haciendo anuncios para Nochevieja y Reyes." },
+    { until: "2026-12-27T23:59:59+01:00", event: "Nochevieja", orderBy: "el domingo 27", ready: "el miércoles 30", next: "Después seguimos haciendo anuncios para Reyes y las rebajas de enero." },
+    { until: "2027-01-02T23:59:59+01:00", event: "Reyes", orderBy: "el sábado 2 de enero", ready: "el martes 5", next: "Después seguimos haciendo anuncios para las rebajas de enero." },
+  ];
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  const normalizePhone = (value) => String(value || "").replace(/\D/g, "").replace(/^00/, "");
-
-  const buildWhatsAppUrl = (number) => {
-    const phone = normalizePhone(number);
-    return phone
-      ? `https://wa.me/${phone}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
-      : "";
-  };
-
-  const buildEmailUrl = (address) => {
-    const email = String(address || "").trim();
-    return email
-      ? `mailto:${email}?subject=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(WHATSAPP_MESSAGE)}`
-      : "";
-  };
-
-  function setupContact() {
-    const whatsappUrl = buildWhatsAppUrl(CONTACT.whatsapp);
-    const emailUrl = buildEmailUrl(CONTACT.email);
-    const primaryUrl = PAYMENT_URL || whatsappUrl || emailUrl;
-    const primaryKind = PAYMENT_URL ? "payment" : whatsappUrl ? "whatsapp" : emailUrl ? "email" : "";
-    const ctaLinks = $$("[data-cta]");
-    const fallbackPanel = $("#contacto");
-
-    ctaLinks.forEach((link) => {
-      if (primaryUrl) {
-        link.href = primaryUrl;
-        if (primaryKind === "whatsapp" || primaryKind === "payment") {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        } else {
-          link.removeAttribute("target");
-          link.removeAttribute("rel");
-        }
-        return;
-      }
-
-      link.href = "#contacto";
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        if (!fallbackPanel) return;
-        fallbackPanel.hidden = false;
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        fallbackPanel.focus({ preventScroll: true });
-        fallbackPanel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      });
+  function setupLinks() {
+    $$("[data-pay]").forEach((link) => {
+      const url = PAYMENT[link.dataset.pay];
+      if (url) link.href = url;
     });
 
-    const footerWhatsApp = $('[data-contact="whatsapp"]');
-    const footerEmail = $('[data-contact="email"]');
-    const footerPending = $("[data-contact-pending]");
+    const email = CONTACT_EMAIL.trim();
+    if (!email) return;
+    $$('[data-contact="guion"]').forEach((link) => {
+      link.href = `mailto:${email}?subject=${encodeURIComponent(SCRIPT_SUBJECT)}&body=${encodeURIComponent(SCRIPT_BODY)}`;
+    });
+    $$('[data-contact="address"]').forEach((link) => {
+      link.href = `mailto:${email}`;
+      link.textContent = email;
+    });
+  }
 
-    if (footerWhatsApp) {
-      if (whatsappUrl) {
-        footerWhatsApp.href = whatsappUrl;
-        footerWhatsApp.hidden = false;
-      } else {
-        footerWhatsApp.hidden = true;
-      }
+  function setupDeadline() {
+    const now = Date.now();
+    const current = DEADLINES.find((item) => now <= Date.parse(item.until));
+    const short = $('[data-deadline="short"]');
+    const title = $('[data-deadline="title"]');
+    const long = $('[data-deadline="long"]');
+
+    if (!current) {
+      if (short) short.textContent = "Entrega en 72 horas desde que tenemos tu material.";
+      if (title) title.textContent = "Tu anuncio, listo en 72 horas.";
+      if (long) long.textContent = "Las 72 horas cuentan desde que tenemos tu oferta y tu material.";
+      return;
     }
-    if (footerEmail) {
-      if (emailUrl) {
-        footerEmail.href = emailUrl;
-        footerEmail.hidden = false;
-      } else {
-        footerEmail.hidden = true;
-      }
+
+    if (short) short.textContent = `Pídelo antes d${current.orderBy} y lo tienes ${current.ready}.`;
+    if (title) {
+      title.textContent = "";
+      const accent = document.createElement("span");
+      accent.className = "closing__num";
+      accent.textContent = current.event;
+      title.append("Para tenerlo antes de ", accent, `, pídelo antes d${current.orderBy}.`);
     }
-    if (footerPending) footerPending.hidden = Boolean(primaryUrl);
+    if (long) {
+      long.textContent = `Si lo pides y nos mandas tu material antes d${current.orderBy}, lo tienes ${current.ready}. ${current.next}`;
+    }
   }
 
   function setupVideos() {
@@ -104,6 +85,13 @@
       video.addEventListener("error", markMissingIfFailed);
       $$("source", video).forEach((source) => {
         source.addEventListener("error", () => window.setTimeout(markMissingIfFailed, 0));
+      });
+
+      // Un vídeo no pisa al otro: al reproducir uno se pausan los demás.
+      video.addEventListener("play", () => {
+        $$("[data-video] video").forEach((other) => {
+          if (other !== video) other.pause();
+        });
       });
 
       // A deferred script can run after the browser already gave up on a missing file.
@@ -139,17 +127,24 @@
     const header = $("[data-header]");
     const mobileBar = $("[data-mobile-bar]");
     const hero = $("#inicio");
+    const plans = $("#precios");
     const closing = $("#reservar");
     let queued = false;
+
+    // La barra fija sobra cuando ya hay botones de compra en pantalla.
+    const inView = (element) => {
+      if (!element) return false;
+      const rect = element.getBoundingClientRect();
+      return rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.3;
+    };
 
     const update = () => {
       queued = false;
       const scrollY = window.scrollY;
       if (header) header.classList.toggle("is-scrolled", scrollY > 8);
-      if (mobileBar && hero && closing) {
-        const pastHero = scrollY > hero.offsetHeight * 0.85;
-        const closingInView = closing.getBoundingClientRect().top < window.innerHeight * 0.85;
-        mobileBar.classList.toggle("is-visible", pastHero && !closingInView);
+      if (mobileBar && hero) {
+        const pastHero = scrollY > hero.offsetHeight * 0.6;
+        mobileBar.classList.toggle("is-visible", pastHero && !inView(plans) && !inView(closing));
       }
     };
 
@@ -165,7 +160,8 @@
     update();
   }
 
-  setupContact();
+  setupLinks();
+  setupDeadline();
   setupVideos();
   setupReveals();
   setupScrollUi();
