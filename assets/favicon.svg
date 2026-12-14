@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Trineo Ads">
+  <rect width="64" height="64" rx="15" fill="#0E2A20"/>
+  <path d="M32 9c1.7 12 7.9 18.2 19.9 19.9C39.9 30.6 33.7 36.8 32 48.8 30.3 36.8 24.1 30.6 12.1 28.9 24.1 27.2 30.3 21 32 9Z" fill="#E0B15A"/>
+  <circle cx="48" cy="47" r="5" fill="#E5482D"/>
+</svg>
