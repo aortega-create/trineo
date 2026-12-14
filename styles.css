@@ -2087,3 +2087,6 @@ svg {
   .express__price { width: 100%; }
   .express__price .btn { width: 100%; justify-content: center; }
 }
+
+.hero__pack-alt { color: var(--cream); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(224, 177, 90, 0.55); text-underline-offset: 3px; }
+.hero__pack-alt:hover { color: var(--gold); }
