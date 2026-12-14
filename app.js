@@ -30,9 +30,6 @@
 
     const email = CONTACT_EMAIL.trim();
     if (!email) return;
-    $$('[data-contact="guion"]').forEach((link) => {
-      link.href = `mailto:${email}?subject=${encodeURIComponent(SCRIPT_SUBJECT)}&body=${encodeURIComponent(SCRIPT_BODY)}`;
-    });
     $$('[data-contact="address"]').forEach((link) => {
       link.href = `mailto:${email}`;
       link.textContent = email;
