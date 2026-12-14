@@ -2057,3 +2057,33 @@ svg {
     transform: none;
   }
 }
+
+/* Oferta de entrada: Anuncio Express */
+.express {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: 32px;
+  padding: 32px 40px;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-md);
+  background: var(--cream-soft);
+}
+.express__copy { flex: 1 1 420px; min-width: 0; }
+.express__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+.express__text { margin: 0; color: var(--muted); max-width: 62ch; }
+.express__price { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 0 0 auto; }
+.express__num { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem); line-height: 1; color: var(--red-ink); letter-spacing: -0.03em; }
+.express__note { font-size: 0.85rem; color: var(--muted); }
+.express .eyebrow { margin-bottom: 6px; }
+@media (max-width: 720px) {
+  .express { padding: 24px; gap: 20px; }
+  .express__price { width: 100%; }
+  .express__price .btn { width: 100%; justify-content: center; }
+}
