@@ -106,9 +106,10 @@
           </div>
         </div>
       </div>
-      <p class="foot">Trineo Ads es un proyecto de Smart Systems Agency LLC. ¿Dudas? <a href="mailto:hola@trineo.smartsystemsagency.com">hola@trineo.smartsystemsagency.com</a></p>
+      <p class="foot">Trineo Ads es un proyecto de Smart Systems Agency LLC. ¿Dudas? <a href="mailto:hola@trineo.smartsystemsagency.com">hola@trineo.smartsystemsagency.com</a> · <a href="/cookies.html">Cookies</a> · <a href="/privacidad.html">Privacidad</a></p>
     </div>
   </main>
+  <script src="consent.js"></script>
   <script>
     (() => {
       const form = document.getElementById('guion-form');
@@ -128,6 +129,7 @@
           if (!response.ok) throw new Error('No se pudo enviar');
           form.style.display = 'none';
           document.getElementById('form-success').style.display = 'block';
+          if (window.trineoPixel) window.trineoPixel.track('Lead');
         } catch (error) {
           status.textContent = 'No se ha podido enviar. Inténtalo de nuevo o escribe a hola@trineo.smartsystemsagency.com.';
           status.classList.add('error');

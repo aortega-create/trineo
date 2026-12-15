@@ -43,7 +43,15 @@
       <p style="margin-bottom:0">Las 72 horas empiezan a contar cuando lo recibo.</p>
     </div>
     <a class="btn" href="mailto:hola@trineo.smartsystemsagency.com?subject=Material%20para%20mi%20anuncio&amp;body=Negocio%3A%20%0AQu%C3%A9%20vendo%20y%20precio%3A%20%0AHasta%20cu%C3%A1ndo%20vale%3A%20%0AC%C3%B3mo%20se%20pide%3A%20%0A%0A(Adjunta%20tu%20logo%20y%20tus%20fotos)">Enviar mi material ahora</a>
-    <p class="foot">¿No se abre tu correo? Escribe a <a href="mailto:hola@trineo.smartsystemsagency.com">hola@trineo.smartsystemsagency.com</a>. También puedes <a href="https://trineo.smartsystemsagency.com/">volver a Trineo Ads</a>.</p>
+    <p class="foot">¿No se abre tu correo? Escribe a <a href="mailto:hola@trineo.smartsystemsagency.com">hola@trineo.smartsystemsagency.com</a>. También puedes <a href="https://trineo.smartsystemsagency.com/">volver a Trineo Ads</a> · <a href="/cookies.html">Cookies</a> · <a href="/privacidad.html">Privacidad</a>.</p>
   </main>
+  <script src="consent.js"></script>
+  <script>
+    (() => {
+      const plan = new URLSearchParams(window.location.search).get("plan");
+      const value = plan === "85" ? 85 : plan === "199" ? 199 : null;
+      if (value && window.trineoPixel) window.trineoPixel.track("Purchase", { value, currency: "EUR" });
+    })();
+  </script>
 </body>
 </html>

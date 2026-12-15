@@ -26,6 +26,10 @@
     $$("[data-pay]").forEach((link) => {
       const url = PAYMENT[link.dataset.pay];
       if (url) link.href = url;
+      link.addEventListener("click", () => {
+        const value = link.dataset.pay === "express" ? 85 : 199;
+        if (window.trineoPixel) window.trineoPixel.track("InitiateCheckout", { value, currency: "EUR" });
+      });
     });
 
     const email = CONTACT_EMAIL.trim();
