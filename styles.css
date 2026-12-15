@@ -353,15 +353,6 @@ svg {
   text-transform: uppercase;
 }
 
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: 24px;
-  height: 1px;
-  margin-top: 0.75em;
-  background: currentColor;
-}
-
 .eyebrow--on-dark {
   color: var(--gold);
 }
