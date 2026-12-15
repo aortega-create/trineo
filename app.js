@@ -8,7 +8,7 @@
   };
 
   // Buzón que recibe las peticiones de guion gratis y las dudas.
-  const CONTACT_EMAIL = "albert@smartsystemsagency.com";
+  const CONTACT_EMAIL = "hola@trineo.smartsystemsagency.com";
   const SCRIPT_SUBJECT = "Quiero el guion de mi anuncio";
   const SCRIPT_BODY = "Negocio: \nWeb o Instagram: \nQué quiero vender estas fiestas: \n";
 
