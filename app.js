@@ -3,8 +3,8 @@
 
   // Enlaces de pago de Stripe. También están escritos en el HTML para que funcionen sin JavaScript.
   const PAYMENT = {
-    express: "https://buy.stripe.com/7sY7sEfcQ03wdepfX96Vq06", // Anuncio Express, 149 €
-    pack: "https://buy.stripe.com/28E7sE4yc5nQgqBfX96Vq04", // Reserva del Pack Navidad, 250 €
+    express: "https://buy.stripe.com/14AfZac0E17A6Q1eT56Vq07", // Anuncio Express, 85 €
+    pack: "https://buy.stripe.com/4gM00cfcQaIa7U5dP16Vq08", // Pack Navidad, 199 €
   };
 
   // Buzón que recibe las peticiones de guion gratis y las dudas.
